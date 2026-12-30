@@ -5,13 +5,13 @@
 
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0ea5e9.svg" alt="License: MIT" /></a>
-    <a href="https://github.com/Jeoitim/zhipu-mermaid-theme/actions/workflows/deploy-pages.yml"><img src="https://github.com/Jeoitim/zhipu-mermaid-theme/actions/workflows/deploy-pages.yml/badge.svg" alt="Deploy demo to GitHub Pages" /></a>
+    <a href="https://github.com/Jeoitim/crisp-mermaid/actions/workflows/deploy-pages.yml"><img src="https://github.com/Jeoitim/crisp-mermaid/actions/workflows/deploy-pages.yml/badge.svg" alt="Deploy demo to GitHub Pages" /></a>
   </p>
 
   <p>
     <a href="README.md">English</a> ·
-    <a href="https://jeoitim.github.io/zhipu-mermaid-theme/">打开在线编辑器</a> ·
-    <a href="https://jeoitim.github.io/zhipu-mermaid-theme/demo/?lang=zh">更多样式（Gallery）</a>
+    <a href="https://jeoitim.github.io/crisp-mermaid/">打开在线编辑器</a> ·
+    <a href="https://jeoitim.github.io/crisp-mermaid/demo/?lang=zh">更多样式（Gallery）</a>
   </p>
 </div>
 
@@ -45,7 +45,7 @@
 </table>
 
 <p align="center">
-  更多图表样式可前往 <a href="https://jeoitim.github.io/zhipu-mermaid-theme/demo/?lang=zh"><strong>Gallery</strong></a> 查看。
+  更多图表样式可前往 <a href="https://jeoitim.github.io/crisp-mermaid/demo/?lang=zh"><strong>Gallery</strong></a> 查看。
 </p>
 
 ## 特性亮点
