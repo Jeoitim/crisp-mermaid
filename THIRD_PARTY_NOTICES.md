@@ -1,8 +1,8 @@
 # Third-party notices
 
-The editor interaction prototype is based on ideas and implementation patterns from
+Crisp Mermaid's editor interaction draws inspiration from ideas and patterns in
 [Mermaid Live Editor](https://github.com/mermaid-js/mermaid-live-editor), including its
-Monaco editor integration, `svg-pan-zoom` preview controls, and client-side export flow.
+`svg-pan-zoom` preview controls and client-side export workflow.
 
 ## Mermaid Live Editor
 

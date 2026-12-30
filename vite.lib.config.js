@@ -4,9 +4,9 @@ import { resolve } from "node:path";
 export default defineConfig({
   build: {
     lib: {
-      entry: resolve(import.meta.dirname, "src/zhipu-mermaid-theme.js"),
+      entry: resolve(import.meta.dirname, "src/crisp-mermaid-theme.js"),
       formats: ["es"],
-      fileName: "zhipu-mermaid-theme",
+      fileName: "crisp-mermaid",
     },
     outDir: "dist",
     emptyOutDir: true,

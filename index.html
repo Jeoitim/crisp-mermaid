@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="支持实时预览、自由缩放与多格式导出的 Mermaid 在线编辑器。">
-  <title>Mermaid 在线编辑器</title>
-  <link rel="icon" href="./icons/mermaid.svg" type="image/svg+xml">
+  <meta name="description" content="Crisp Mermaid — 简洁主题的 Mermaid 在线编辑器，支持实时预览、自由缩放与本地导出。">
+  <title>Crisp Mermaid</title>
+  <link rel="icon" href="./icons/crisp-mermaid.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/style.css">
-  <script>document.documentElement.dataset.theme=localStorage.getItem("mermaid-editor-theme")||((matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")</script>
-  <style>html{background:#fff}html[data-theme="dark"]{background:#0f1117}body{margin:0}.brand img{width:26px;height:26px}.topbar svg,.active-tab svg,.floating-toolbar svg{width:16px;height:16px}.app-shell{opacity:0}.boot-splash{position:fixed;z-index:9999;inset:0;display:grid;place-items:center;background:inherit;transition:opacity .16s ease}.boot-splash img{width:34px;height:34px;animation:boot-pulse 1s ease-in-out infinite alternate}html.app-ready .app-shell{opacity:1;transition:opacity .16s ease}html.app-ready .boot-splash{opacity:0;pointer-events:none}@keyframes boot-pulse{to{transform:scale(.9);opacity:.58}}</style>
+  <script>document.documentElement.dataset.theme=localStorage.getItem("crisp-mermaid-theme")||localStorage.getItem("mermaid-editor-theme")||((matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light")</script>
+  <style>html{background:#fff}html[data-theme="dark"]{background:#0f1117}body{margin:0}.brand img{width:28px;height:28px}.topbar svg,.active-tab svg,.floating-toolbar svg{width:16px;height:16px}.app-shell{opacity:0}.boot-splash{position:fixed;z-index:9999;inset:0;display:grid;place-items:center;background:inherit;transition:opacity .16s ease}.boot-splash img{width:38px;height:38px;animation:boot-pulse 1s ease-in-out infinite alternate}html.app-ready .app-shell{opacity:1;transition:opacity .16s ease}html.app-ready .boot-splash{opacity:0;pointer-events:none}@keyframes boot-pulse{to{transform:scale(.9);opacity:.58}}</style>
 </head>
 <body>
-  <div class="boot-splash" aria-hidden="true"><img src="./icons/mermaid.svg" width="34" height="34" alt=""></div>
+  <div class="boot-splash" aria-hidden="true"><img src="./icons/crisp-mermaid.svg" width="38" height="38" alt=""></div>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="Mermaid 在线编辑器首页">
-        <img src="./icons/mermaid.svg" width="26" height="26" alt="">
-        <strong><span class="brand-prefix">Mermaid </span>在线编辑器</strong>
+      <a class="brand" href="./" aria-label="Crisp Mermaid 首页">
+        <img src="./icons/crisp-mermaid.svg" width="28" height="28" alt="">
+        <strong>Crisp Mermaid</strong>
       </a>
       <nav class="topnav" aria-label="主导航">
         <a href="./demo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z"/></svg>Gallery</a>
@@ -93,7 +93,7 @@
     </main>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script>(()=>{const e=document.getElementById("source-fallback");let s=localStorage.getItem("zhipu-mermaid-source");const m=location.hash.match(/^#code=(.+)$/)?.[1];if(m)try{const p=m.replaceAll("-","+").replaceAll("_","/").padEnd(Math.ceil(m.length/4)*4,"=");s=new TextDecoder().decode(Uint8Array.from(atob(p),c=>c.charCodeAt(0)))}catch{}if(s)e.value=s;document.documentElement.classList.add("app-ready")})()</script>
+  <script>(()=>{const e=document.getElementById("source-fallback");let s=localStorage.getItem("crisp-mermaid-source")||localStorage.getItem("zhipu-mermaid-source");const m=location.hash.match(/^#code=(.+)$/)?.[1];if(m)try{const p=m.replaceAll("-","+").replaceAll("_","/").padEnd(Math.ceil(m.length/4)*4,"=");s=new TextDecoder().decode(Uint8Array.from(atob(p),c=>c.charCodeAt(0)))}catch{}if(s)e.value=s;document.documentElement.classList.add("app-ready")})()</script>
   <script type="module">requestAnimationFrame(()=>import("/src/main.js"))</script>
 </body>
 </html>

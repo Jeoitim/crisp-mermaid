@@ -1,9 +1,9 @@
 import mermaid from "mermaid";
-import { initializeZhipuMermaid, renderZhipuMermaid } from "./zhipu-mermaid-theme.js";
+import { initializeCrispMermaid, renderCrispMermaid } from "./crisp-mermaid-theme.js";
 import { galleryMessages, localizeExample } from "./gallery-i18n.js";
 import { getLanguage, initializeLanguageButton, setLanguage, updateLanguageButton } from "./language.js";
 
-initializeZhipuMermaid(mermaid);
+initializeCrispMermaid(mermaid);
 
 const examples = [
   {
@@ -126,7 +126,7 @@ async function renderGallery() {
     });
     const container = card.querySelector(".card-canvas");
     try {
-      await renderZhipuMermaid(mermaid, container, example.source, {
+      await renderCrispMermaid(mermaid, container, example.source, {
         layout: example.layout || "auto",
         width: example.width || Math.max(640, container.clientWidth - 48),
         mode: currentTheme,
@@ -140,7 +140,7 @@ async function renderGallery() {
 themeToggle.addEventListener("click", async () => {
   currentTheme = currentTheme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = currentTheme;
-  localStorage.setItem("mermaid-editor-theme", currentTheme);
+  localStorage.setItem("crisp-mermaid-theme", currentTheme);
   await renderGallery();
 });
 

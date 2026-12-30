@@ -1,6 +1,6 @@
 const supported = (value) => value === "en" || value === "zh";
 const requested = new URL(location.href).searchParams.get("lang");
-const saved = localStorage.getItem("mermaid-language");
+const saved = localStorage.getItem("crisp-mermaid-language") || localStorage.getItem("mermaid-language");
 let language = supported(requested) ? requested : supported(saved) ? saved
   : navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
 
@@ -8,7 +8,7 @@ export const getLanguage = () => language;
 export function setLanguage(value) {
   if (!supported(value)) return;
   language = value;
-  localStorage.setItem("mermaid-language", value);
+  localStorage.setItem("crisp-mermaid-language", value);
   const url = new URL(location.href);
   url.searchParams.set("lang", value);
   history.replaceState(null, "", url);
@@ -26,8 +26,9 @@ export function updateLanguageButton(button) {
 }
 
 const english = {
-  "在线编辑器": "Live Editor", "Mermaid 在线编辑器": "Mermaid Live Editor",
-  "Mermaid 在线编辑器首页": "Mermaid Live Editor home", "主导航": "Main navigation",
+  "Crisp Mermaid 首页": "Crisp Mermaid home",
+  "在线编辑器": "Live Editor", "Mermaid 在线编辑器": "Crisp Mermaid",
+  "Mermaid 在线编辑器首页": "Crisp Mermaid home", "主导航": "Main navigation",
   "切换明暗模式": "Toggle light/dark mode", "导出与分享": "Export and share",
   "导出图表": "Export diagram", "全部在浏览器本地完成": "Processed locally in your browser",
   "PNG 尺寸": "PNG size", "自动 2×": "Auto 2×", "宽度": "Width", "PNG 宽度": "PNG width",
@@ -49,10 +50,12 @@ export function t(text) { return language === "en" ? english[text] || text : tex
 
 export function applyEditorLanguage() {
   document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
-  document.title = t("Mermaid 在线编辑器");
+  document.title = language === "en"
+    ? "Crisp Mermaid — Clean Mermaid Live Editor"
+    : "Crisp Mermaid — 简洁 Mermaid 在线编辑器";
   document.querySelector('meta[name="description"]').content = language === "en"
-    ? "Mermaid live editor with real-time previews, pan and zoom, and local exports."
-    : "支持实时预览、自由缩放与多格式导出的 Mermaid 在线编辑器。";
+    ? "Crisp Mermaid is a clean Mermaid theme package and minimalist live editor with responsive Timeline rendering, enhanced Gantt charts, and local exports."
+    : "Crisp Mermaid — 简洁主题的 Mermaid 在线编辑器，支持响应式 Timeline、优化版 Gantt、实时预览与本地导出。";
   // Only UI labels are translated. User code and rendered diagrams are never rewritten.
   const roots = document.querySelectorAll(".topbar, .pane-tabs, .mobile-view-switch, .floating-toolbar");
   const translations = language === "en" ? english : chinese;

@@ -1,15 +1,16 @@
 /**
- * Clean-room reconstruction of the Mermaid presentation layer observed in
- * chatglm.cn's 2026-08-22 public web bundle. This is not the original bundle.
+ * Crisp Mermaid — A clean, balanced Mermaid theme package with enhanced
+ * responsive Timeline rendering, polished Gantt charts, and coordinated
+ * light & dark palettes.
  *
  * Usage:
  *   import mermaid from "mermaid";
- *   import { initializeZhipuMermaid, renderZhipuMermaid } from "./zhipu-mermaid-theme.js";
- *   initializeZhipuMermaid(mermaid);
- *   await renderZhipuMermaid(mermaid, container, source);
+ *   import { initializeCrispMermaid, renderCrispMermaid } from "crisp-mermaid";
+ *   initializeCrispMermaid(mermaid);
+ *   await renderCrispMermaid(mermaid, container, source, { mode: "light" });
  */
 
-export const zhipuPalette = {
+export const crispPalette = {
   backgrounds: ["#DBEAFE", "#DCFCE7", "#FEF3C7", "#FCE7F3", "#EDE9FE", "#CFFAFE"],
   borders: ["#3B82F6", "#22C55E", "#F59E0B", "#EC4899", "#8B5CF6", "#06B6D4"],
   text: ["#1E40AF", "#15803D", "#92400E", "#9F1239", "#6D28D9", "#0E7490"],
@@ -20,7 +21,7 @@ export const zhipuPalette = {
   connector: "#CBD5E1",
 };
 
-export const zhipuDarkPalette = {
+export const crispDarkPalette = {
   backgrounds: ["#172554", "#052E16", "#451A03", "#500724", "#2E1065", "#083344"],
   borders: ["#60A5FA", "#4ADE80", "#FBBF24", "#F472B6", "#A78BFA", "#22D3EE"],
   text: ["#BFDBFE", "#BBF7D0", "#FDE68A", "#FBCFE8", "#DDD6FE", "#A5F3FC"],
@@ -31,9 +32,9 @@ export const zhipuDarkPalette = {
   connector: "#475569",
 };
 
-const [blueBg, greenBg, amberBg, pinkBg, violetBg, cyanBg] = zhipuPalette.backgrounds;
-const [blue, green, amber, pink, violet, cyan] = zhipuPalette.borders;
-const [blueText, greenText, amberText, pinkText, violetText, cyanText] = zhipuPalette.text;
+const [blueBg, greenBg, amberBg, pinkBg, violetBg, cyanBg] = crispPalette.backgrounds;
+const [blue, green, amber, pink, violet, cyan] = crispPalette.borders;
+const [blueText, greenText, amberText, pinkText, violetText, cyanText] = crispPalette.text;
 
 const themeVariables = {
   primaryColor: blueBg,
@@ -45,9 +46,9 @@ const themeVariables = {
   tertiaryColor: cyanBg,
   tertiaryBorderColor: cyan,
   tertiaryTextColor: cyanText,
-  lineColor: zhipuPalette.line,
-  textColor: zhipuPalette.title,
-  titleColor: zhipuPalette.title,
+  lineColor: crispPalette.line,
+  textColor: crispPalette.title,
+  titleColor: crispPalette.title,
   edgeLabelBackground: "#F1F5F9",
   fontSize: "14px",
   background: "#FFFFFF",
@@ -55,7 +56,7 @@ const themeVariables = {
   nodeBorder: blue,
   nodeTextColor: blueText,
   clusterBkg: "#F8FAFC",
-  clusterBorder: zhipuPalette.grid,
+  clusterBorder: crispPalette.grid,
   errorBkgColor: pinkBg,
   errorTextColor: pinkText,
   noteBkgColor: amberBg,
@@ -65,9 +66,9 @@ const themeVariables = {
   actorBkg: blueBg,
   actorBorder: blue,
   actorTextColor: blueText,
-  actorLineColor: zhipuPalette.connector,
-  signalColor: zhipuPalette.line,
-  signalTextColor: zhipuPalette.body,
+  actorLineColor: crispPalette.connector,
+  signalColor: crispPalette.line,
+  signalTextColor: crispPalette.body,
   labelBoxBkgColor: violetBg,
   labelBoxBorderColor: violet,
   labelTextColor: violetText,
@@ -81,16 +82,23 @@ const themeVariables = {
   sectionBkgColor2: "#F1F5F9",
   taskBkgColor: blueBg,
   taskBorderColor: blue,
-  taskTextColor: zhipuPalette.title,
-  taskTextOutsideColor: zhipuPalette.body,
+  taskTextColor: crispPalette.title,
+  taskTextDarkColor: crispPalette.title,
+  taskTextLightColor: crispPalette.title,
+  taskTextOutsideColor: crispPalette.body,
+  taskTextClickableColor: blueText,
   activeTaskBkgColor: amberBg,
   activeTaskBorderColor: amber,
+  activeTaskTextColor: amberText,
   doneTaskBkgColor: greenBg,
   doneTaskBorderColor: green,
+  doneTaskTextColor: greenText,
   critBkgColor: pinkBg,
   critBorderColor: pink,
-  gridColor: zhipuPalette.grid,
+  critTextColor: pinkText,
+  gridColor: crispPalette.grid,
   todayLineColor: pink,
+  numberSectionStyles: 2,
 
   git0: blue, git1: green, git2: amber, git3: pink,
   git4: violet, git5: cyan, git6: blue, git7: green,
@@ -102,7 +110,7 @@ const themeVariables = {
   gitBranchLabel5: "#164E63",
   gitBranchLabel6: "#FFFFFF",
   gitBranchLabel7: "#14532D",
-  commitLabelColor: zhipuPalette.body,
+  commitLabelColor: crispPalette.body,
   commitLabelBackground: "#F1F5F9",
   tagLabelColor: blueText,
   tagLabelBackground: blueBg,
@@ -110,9 +118,9 @@ const themeVariables = {
 
   pie1: blue, pie2: green, pie3: amber, pie4: pink,
   pie5: violet, pie6: cyan, pie7: blueText, pie8: violetText,
-  pieTitleTextColor: zhipuPalette.title,
+  pieTitleTextColor: crispPalette.title,
   pieSectionTextColor: "#FFFFFF",
-  pieLegendTextColor: zhipuPalette.body,
+  pieLegendTextColor: crispPalette.body,
   pieStrokeColor: "#FFFFFF",
   pieStrokeWidth: "1px",
   pieOuterStrokeColor: "#FFFFFF",
@@ -131,151 +139,157 @@ const themeVariables = {
   quadrant3TextFill: amberText,
   quadrant4TextFill: violetText,
   quadrantPointFill: blue,
-  quadrantPointTextFill: zhipuPalette.title,
-  quadrantXAxisTextFill: zhipuPalette.body,
-  quadrantYAxisTextFill: zhipuPalette.body,
-  quadrantTitleFill: zhipuPalette.title,
-  quadrantInternalBorderStrokeFill: zhipuPalette.connector,
+  quadrantPointTextFill: crispPalette.title,
+  quadrantXAxisTextFill: crispPalette.body,
+  quadrantYAxisTextFill: crispPalette.body,
+  quadrantTitleFill: crispPalette.title,
+  quadrantInternalBorderStrokeFill: crispPalette.connector,
   quadrantExternalBorderStrokeFill: "#94A3B8",
 
   xyChart: {
     backgroundColor: "transparent",
-    titleColor: zhipuPalette.title,
-    xAxisTitleColor: zhipuPalette.body,
-    xAxisLabelColor: zhipuPalette.body,
-    xAxisTickColor: zhipuPalette.connector,
-    xAxisLineColor: zhipuPalette.connector,
-    yAxisTitleColor: zhipuPalette.body,
-    yAxisLabelColor: zhipuPalette.body,
-    yAxisTickColor: zhipuPalette.connector,
-    yAxisLineColor: zhipuPalette.connector,
-    plotColorPalette: zhipuPalette.borders.join(","),
+    titleColor: crispPalette.title,
+    xAxisTitleColor: crispPalette.body,
+    xAxisLabelColor: crispPalette.body,
+    xAxisTickColor: crispPalette.connector,
+    xAxisLineColor: crispPalette.connector,
+    yAxisTitleColor: crispPalette.body,
+    yAxisLabelColor: crispPalette.body,
+    yAxisTickColor: crispPalette.connector,
+    yAxisLineColor: crispPalette.connector,
+    plotColorPalette: crispPalette.borders.join(","),
   },
 };
 
 for (let index = 0; index < 24; index += 1) {
-  themeVariables[`cScale${index}`] = zhipuPalette.backgrounds[index % 6];
-  themeVariables[`cScaleLabel${index}`] = zhipuPalette.text[index % 6];
-  themeVariables[`cScaleInv${index}`] = zhipuPalette.connector;
+  themeVariables[`cScale${index}`] = crispPalette.backgrounds[index % 6];
+  themeVariables[`cScaleLabel${index}`] = crispPalette.text[index % 6];
+  themeVariables[`cScaleInv${index}`] = crispPalette.connector;
 }
 
 const darkThemeVariables = {
   ...themeVariables,
   darkMode: true,
   background: "#0F1117",
-  primaryColor: zhipuDarkPalette.backgrounds[0],
-  primaryBorderColor: zhipuDarkPalette.borders[0],
-  primaryTextColor: zhipuDarkPalette.text[0],
-  secondaryColor: zhipuDarkPalette.backgrounds[4],
-  secondaryBorderColor: zhipuDarkPalette.borders[4],
-  secondaryTextColor: zhipuDarkPalette.text[4],
-  tertiaryColor: zhipuDarkPalette.backgrounds[5],
-  tertiaryBorderColor: zhipuDarkPalette.borders[5],
-  tertiaryTextColor: zhipuDarkPalette.text[5],
-  lineColor: zhipuDarkPalette.line,
-  textColor: zhipuDarkPalette.title,
-  titleColor: zhipuDarkPalette.title,
+  primaryColor: crispDarkPalette.backgrounds[0],
+  primaryBorderColor: crispDarkPalette.borders[0],
+  primaryTextColor: crispDarkPalette.text[0],
+  secondaryColor: crispDarkPalette.backgrounds[4],
+  secondaryBorderColor: crispDarkPalette.borders[4],
+  secondaryTextColor: crispDarkPalette.text[4],
+  tertiaryColor: crispDarkPalette.backgrounds[5],
+  tertiaryBorderColor: crispDarkPalette.borders[5],
+  tertiaryTextColor: crispDarkPalette.text[5],
+  lineColor: crispDarkPalette.line,
+  textColor: crispDarkPalette.title,
+  titleColor: crispDarkPalette.title,
   edgeLabelBackground: "#171A22",
-  mainBkg: zhipuDarkPalette.backgrounds[0],
-  nodeBorder: zhipuDarkPalette.borders[0],
-  nodeTextColor: zhipuDarkPalette.text[0],
+  mainBkg: crispDarkPalette.backgrounds[0],
+  nodeBorder: crispDarkPalette.borders[0],
+  nodeTextColor: crispDarkPalette.text[0],
   clusterBkg: "#171A22",
-  clusterBorder: zhipuDarkPalette.grid,
-  errorBkgColor: zhipuDarkPalette.backgrounds[3],
-  errorTextColor: zhipuDarkPalette.text[3],
-  noteBkgColor: zhipuDarkPalette.backgrounds[2],
-  noteBorderColor: zhipuDarkPalette.borders[2],
-  noteTextColor: zhipuDarkPalette.text[2],
-  actorBkg: zhipuDarkPalette.backgrounds[0],
-  actorBorder: zhipuDarkPalette.borders[0],
-  actorTextColor: zhipuDarkPalette.text[0],
-  actorLineColor: zhipuDarkPalette.connector,
-  signalColor: zhipuDarkPalette.line,
-  signalTextColor: zhipuDarkPalette.body,
-  labelBoxBkgColor: zhipuDarkPalette.backgrounds[4],
-  labelBoxBorderColor: zhipuDarkPalette.borders[4],
-  labelTextColor: zhipuDarkPalette.text[4],
-  loopTextColor: zhipuDarkPalette.text[4],
-  activationBkgColor: zhipuDarkPalette.backgrounds[5],
-  activationBorderColor: zhipuDarkPalette.borders[5],
+  clusterBorder: crispDarkPalette.grid,
+  errorBkgColor: crispDarkPalette.backgrounds[3],
+  errorTextColor: crispDarkPalette.text[3],
+  noteBkgColor: crispDarkPalette.backgrounds[2],
+  noteBorderColor: crispDarkPalette.borders[2],
+  noteTextColor: crispDarkPalette.text[2],
+  actorBkg: crispDarkPalette.backgrounds[0],
+  actorBorder: crispDarkPalette.borders[0],
+  actorTextColor: crispDarkPalette.text[0],
+  actorLineColor: crispDarkPalette.connector,
+  signalColor: crispDarkPalette.line,
+  signalTextColor: crispDarkPalette.body,
+  labelBoxBkgColor: crispDarkPalette.backgrounds[4],
+  labelBoxBorderColor: crispDarkPalette.borders[4],
+  labelTextColor: crispDarkPalette.text[4],
+  loopTextColor: crispDarkPalette.text[4],
+  activationBkgColor: crispDarkPalette.backgrounds[5],
+  activationBorderColor: crispDarkPalette.borders[5],
   sectionBkgColor: "#171A22",
   altSectionBkgColor: "#0F1117",
   sectionBkgColor2: "#1D212B",
-  taskBkgColor: zhipuDarkPalette.backgrounds[0],
-  taskBorderColor: zhipuDarkPalette.borders[0],
-  taskTextColor: zhipuDarkPalette.title,
-  taskTextOutsideColor: zhipuDarkPalette.body,
-  activeTaskBkgColor: zhipuDarkPalette.backgrounds[2],
-  activeTaskBorderColor: zhipuDarkPalette.borders[2],
-  doneTaskBkgColor: zhipuDarkPalette.backgrounds[1],
-  doneTaskBorderColor: zhipuDarkPalette.borders[1],
-  critBkgColor: zhipuDarkPalette.backgrounds[3],
-  critBorderColor: zhipuDarkPalette.borders[3],
-  gridColor: zhipuDarkPalette.grid,
-  todayLineColor: zhipuDarkPalette.borders[3],
-  git0: zhipuDarkPalette.borders[0], git1: zhipuDarkPalette.borders[1],
-  git2: zhipuDarkPalette.borders[2], git3: zhipuDarkPalette.borders[3],
-  git4: zhipuDarkPalette.borders[4], git5: zhipuDarkPalette.borders[5],
-  git6: zhipuDarkPalette.borders[0], git7: zhipuDarkPalette.borders[1],
+  taskBkgColor: crispDarkPalette.backgrounds[0],
+  taskBorderColor: crispDarkPalette.borders[0],
+  taskTextColor: crispDarkPalette.title,
+  taskTextDarkColor: crispDarkPalette.title,
+  taskTextLightColor: crispDarkPalette.title,
+  taskTextOutsideColor: crispDarkPalette.body,
+  taskTextClickableColor: crispDarkPalette.text[0],
+  activeTaskBkgColor: crispDarkPalette.backgrounds[2],
+  activeTaskBorderColor: crispDarkPalette.borders[2],
+  activeTaskTextColor: crispDarkPalette.text[2],
+  doneTaskBkgColor: crispDarkPalette.backgrounds[1],
+  doneTaskBorderColor: crispDarkPalette.borders[1],
+  doneTaskTextColor: crispDarkPalette.text[1],
+  critBkgColor: crispDarkPalette.backgrounds[3],
+  critBorderColor: crispDarkPalette.borders[3],
+  critTextColor: crispDarkPalette.text[3],
+  gridColor: crispDarkPalette.grid,
+  todayLineColor: crispDarkPalette.borders[3],
+  git0: crispDarkPalette.borders[0], git1: crispDarkPalette.borders[1],
+  git2: crispDarkPalette.borders[2], git3: crispDarkPalette.borders[3],
+  git4: crispDarkPalette.borders[4], git5: crispDarkPalette.borders[5],
+  git6: crispDarkPalette.borders[0], git7: crispDarkPalette.borders[1],
   gitBranchLabel0: "#0F172A", gitBranchLabel1: "#052E16",
   gitBranchLabel2: "#451A03", gitBranchLabel3: "#500724",
   gitBranchLabel4: "#2E1065", gitBranchLabel5: "#083344",
-  commitLabelColor: zhipuDarkPalette.body,
+  commitLabelColor: crispDarkPalette.body,
   commitLabelBackground: "#171A22",
-  tagLabelColor: zhipuDarkPalette.text[0],
-  tagLabelBackground: zhipuDarkPalette.backgrounds[0],
-  tagLabelBorder: zhipuDarkPalette.borders[0],
-  pie1: zhipuDarkPalette.borders[0], pie2: zhipuDarkPalette.borders[1],
-  pie3: zhipuDarkPalette.borders[2], pie4: zhipuDarkPalette.borders[3],
-  pie5: zhipuDarkPalette.borders[4], pie6: zhipuDarkPalette.borders[5],
-  pie7: zhipuDarkPalette.text[0], pie8: zhipuDarkPalette.text[4],
-  pieTitleTextColor: zhipuDarkPalette.title,
-  pieLegendTextColor: zhipuDarkPalette.body,
+  tagLabelColor: crispDarkPalette.text[0],
+  tagLabelBackground: crispDarkPalette.backgrounds[0],
+  tagLabelBorder: crispDarkPalette.borders[0],
+  pie1: crispDarkPalette.borders[0], pie2: crispDarkPalette.borders[1],
+  pie3: crispDarkPalette.borders[2], pie4: crispDarkPalette.borders[3],
+  pie5: crispDarkPalette.borders[4], pie6: crispDarkPalette.borders[5],
+  pie7: crispDarkPalette.text[0], pie8: crispDarkPalette.text[4],
+  pieTitleTextColor: crispDarkPalette.title,
+  pieLegendTextColor: crispDarkPalette.body,
   pieStrokeColor: "#0F1117",
   pieOuterStrokeColor: "#0F1117",
   attributeBackgroundColorOdd: "#0F1117",
   attributeBackgroundColorEven: "#171A22",
-  fillType0: zhipuDarkPalette.backgrounds[0], fillType1: zhipuDarkPalette.backgrounds[1],
-  fillType2: zhipuDarkPalette.backgrounds[2], fillType3: zhipuDarkPalette.backgrounds[3],
-  fillType4: zhipuDarkPalette.backgrounds[4], fillType5: zhipuDarkPalette.backgrounds[5],
-  fillType6: zhipuDarkPalette.backgrounds[0], fillType7: zhipuDarkPalette.backgrounds[1],
-  quadrant1Fill: zhipuDarkPalette.backgrounds[0],
-  quadrant2Fill: zhipuDarkPalette.backgrounds[1],
-  quadrant3Fill: zhipuDarkPalette.backgrounds[2],
-  quadrant4Fill: zhipuDarkPalette.backgrounds[4],
-  quadrant1TextFill: zhipuDarkPalette.text[0],
-  quadrant2TextFill: zhipuDarkPalette.text[1],
-  quadrant3TextFill: zhipuDarkPalette.text[2],
-  quadrant4TextFill: zhipuDarkPalette.text[4],
-  quadrantPointFill: zhipuDarkPalette.borders[0],
-  quadrantPointTextFill: zhipuDarkPalette.title,
-  quadrantXAxisTextFill: zhipuDarkPalette.body,
-  quadrantYAxisTextFill: zhipuDarkPalette.body,
-  quadrantTitleFill: zhipuDarkPalette.title,
-  quadrantInternalBorderStrokeFill: zhipuDarkPalette.connector,
-  quadrantExternalBorderStrokeFill: zhipuDarkPalette.line,
+  fillType0: crispDarkPalette.backgrounds[0], fillType1: crispDarkPalette.backgrounds[1],
+  fillType2: crispDarkPalette.backgrounds[2], fillType3: crispDarkPalette.backgrounds[3],
+  fillType4: crispDarkPalette.backgrounds[4], fillType5: crispDarkPalette.backgrounds[5],
+  fillType6: crispDarkPalette.backgrounds[0], fillType7: crispDarkPalette.backgrounds[1],
+  quadrant1Fill: crispDarkPalette.backgrounds[0],
+  quadrant2Fill: crispDarkPalette.backgrounds[1],
+  quadrant3Fill: crispDarkPalette.backgrounds[2],
+  quadrant4Fill: crispDarkPalette.backgrounds[4],
+  quadrant1TextFill: crispDarkPalette.text[0],
+  quadrant2TextFill: crispDarkPalette.text[1],
+  quadrant3TextFill: crispDarkPalette.text[2],
+  quadrant4TextFill: crispDarkPalette.text[4],
+  quadrantPointFill: crispDarkPalette.borders[0],
+  quadrantPointTextFill: crispDarkPalette.title,
+  quadrantXAxisTextFill: crispDarkPalette.body,
+  quadrantYAxisTextFill: crispDarkPalette.body,
+  quadrantTitleFill: crispDarkPalette.title,
+  quadrantInternalBorderStrokeFill: crispDarkPalette.connector,
+  quadrantExternalBorderStrokeFill: crispDarkPalette.line,
   xyChart: {
     backgroundColor: "transparent",
-    titleColor: zhipuDarkPalette.title,
-    xAxisTitleColor: zhipuDarkPalette.body,
-    xAxisLabelColor: zhipuDarkPalette.body,
-    xAxisTickColor: zhipuDarkPalette.connector,
-    xAxisLineColor: zhipuDarkPalette.connector,
-    yAxisTitleColor: zhipuDarkPalette.body,
-    yAxisLabelColor: zhipuDarkPalette.body,
-    yAxisTickColor: zhipuDarkPalette.connector,
-    yAxisLineColor: zhipuDarkPalette.connector,
-    plotColorPalette: zhipuDarkPalette.borders.join(","),
+    titleColor: crispDarkPalette.title,
+    xAxisTitleColor: crispDarkPalette.body,
+    xAxisLabelColor: crispDarkPalette.body,
+    xAxisTickColor: crispDarkPalette.connector,
+    xAxisLineColor: crispDarkPalette.connector,
+    yAxisTitleColor: crispDarkPalette.body,
+    yAxisLabelColor: crispDarkPalette.body,
+    yAxisTickColor: crispDarkPalette.connector,
+    yAxisLineColor: crispDarkPalette.connector,
+    plotColorPalette: crispDarkPalette.borders.join(","),
   },
 };
 
 for (let index = 0; index < 24; index += 1) {
-  darkThemeVariables[`cScale${index}`] = zhipuDarkPalette.backgrounds[index % 6];
-  darkThemeVariables[`cScaleLabel${index}`] = zhipuDarkPalette.text[index % 6];
-  darkThemeVariables[`cScaleInv${index}`] = zhipuDarkPalette.connector;
+  darkThemeVariables[`cScale${index}`] = crispDarkPalette.backgrounds[index % 6];
+  darkThemeVariables[`cScaleLabel${index}`] = crispDarkPalette.text[index % 6];
+  darkThemeVariables[`cScaleInv${index}`] = crispDarkPalette.connector;
 }
 
-export const zhipuMermaidConfig = {
+export const crispMermaidConfig = {
   startOnLoad: false,
   theme: "base",
   themeVariables,
@@ -288,21 +302,31 @@ export const zhipuMermaidConfig = {
   },
   suppressErrorRendering: false,
   sequence: { mirrorActors: false, messageAlign: "center" },
-  gantt: { titleTopMargin: 25, barHeight: 24, barGap: 6 },
+  gantt: {
+    titleTopMargin: 28,
+    barHeight: 26,
+    barGap: 8,
+    topPadding: 54,
+    leftPadding: 96,
+    gridLineStartPadding: 38,
+    fontSize: 13,
+    sectionFontSize: 13,
+    numberSectionStyles: 2,
+  },
   mindmap: { padding: 14, useMaxWidth: false },
   fontFamily: '"PingFang SC", "Microsoft YaHei", "trebuchet ms", sans-serif',
 };
 
-export const zhipuDarkMermaidConfig = {
-  ...zhipuMermaidConfig,
+export const crispDarkMermaidConfig = {
+  ...crispMermaidConfig,
   darkMode: true,
   themeVariables: darkThemeVariables,
 };
 
-export const zhipuBrandCss = `
+export const crispBrandCss = `
 svg[id] .mindmap-edges .edge,
 svg[id] .edge.section-edge- {
-  stroke: ${zhipuPalette.connector} !important;
+  stroke: ${crispPalette.connector} !important;
   stroke-width: 1.5px !important;
   stroke-dasharray: none !important;
   stroke-linecap: round !important;
@@ -315,55 +339,72 @@ svg[id] .section-root .node-bkg {
   stroke-width: 1.5px !important;
 }
 svg[id] .section-root .nodeLabel {
-  color: ${blueBg} !important;
+  color: ${blueText} !important;
   font-weight: 700 !important;
 }
-${zhipuPalette.backgrounds.map((background, index) => `
+${crispPalette.backgrounds.map((background, index) => `
 svg[id] .section-${index} .node-bkg,
 svg[id] .section-${index + 6} .node-bkg {
   fill: ${background} !important;
-  stroke: ${zhipuPalette.borders[index]} !important;
+  stroke: ${crispPalette.borders[index]} !important;
   stroke-width: 1.5px !important;
 }
 svg[id] .section-${index} .nodeLabel,
 svg[id] .section-${index + 6} .nodeLabel {
-  color: ${zhipuPalette.text[index]} !important;
+  color: ${crispPalette.text[index]} !important;
   font-weight: 600 !important;
 }`).join("")}
 html[data-theme="dark"] svg[id] .mindmap-edges .edge,
-html[data-theme="dark"] svg[id] .edge.section-edge- {
-  stroke: ${zhipuDarkPalette.connector} !important;
+html[data-theme="dark"] svg[id] .edge.section-edge-,
+svg[data-crisp-mode="dark"] .mindmap-edges .edge,
+svg[data-crisp-mode="dark"] .edge.section-edge- {
+  stroke: ${crispDarkPalette.connector} !important;
 }
-html[data-theme="dark"] svg[id] .section-root .node-bkg {
-  fill: ${zhipuDarkPalette.backgrounds[0]} !important;
-  stroke: ${zhipuDarkPalette.borders[0]} !important;
+html[data-theme="dark"] svg[id] .section-root .node-bkg,
+svg[data-crisp-mode="dark"] .section-root .node-bkg {
+  fill: ${crispDarkPalette.backgrounds[0]} !important;
+  stroke: ${crispDarkPalette.borders[0]} !important;
 }
-${zhipuDarkPalette.backgrounds.map((background, index) => `
+html[data-theme="dark"] svg[id] .section-root .nodeLabel,
+svg[data-crisp-mode="dark"] .section-root .nodeLabel {
+  color: ${crispDarkPalette.text[0]} !important;
+}
+${crispDarkPalette.backgrounds.map((background, index) => `
 html[data-theme="dark"] svg[id] .section-${index} .node-bkg,
-html[data-theme="dark"] svg[id] .section-${index + 6} .node-bkg {
+html[data-theme="dark"] svg[id] .section-${index + 6} .node-bkg,
+svg[data-crisp-mode="dark"] .section-${index} .node-bkg,
+svg[data-crisp-mode="dark"] .section-${index + 6} .node-bkg {
   fill: ${background} !important;
-  stroke: ${zhipuDarkPalette.borders[index]} !important;
+  stroke: ${crispDarkPalette.borders[index]} !important;
 }
 html[data-theme="dark"] svg[id] .section-${index} .nodeLabel,
-html[data-theme="dark"] svg[id] .section-${index + 6} .nodeLabel {
-  color: ${zhipuDarkPalette.text[index]} !important;
+html[data-theme="dark"] svg[id] .section-${index + 6} .nodeLabel,
+svg[data-crisp-mode="dark"] .section-${index} .nodeLabel,
+svg[data-crisp-mode="dark"] .section-${index + 6} .nodeLabel {
+  color: ${crispDarkPalette.text[index]} !important;
 }
 `).join("")}`;
 
-export function initializeZhipuMermaid(mermaid) {
-  mermaid.initialize(zhipuMermaidConfig);
-  if (!document.getElementById("mermaid-brand-css")) {
+function ensureBrandCss() {
+  if (typeof document === "undefined") return;
+  if (!document.getElementById("crisp-mermaid-css")) {
     const style = document.createElement("style");
-    style.id = "mermaid-brand-css";
-    style.textContent = zhipuBrandCss;
+    style.id = "crisp-mermaid-css";
+    style.textContent = crispBrandCss;
     document.head.appendChild(style);
   }
+}
+
+export function initializeCrispMermaid(mermaid) {
+  mermaid.initialize(crispMermaidConfig);
+  ensureBrandCss();
 }
 
 export function normalizeTimelineColons(source) {
   if (!source.trim().startsWith("timeline")) return source;
   return source.split("\n").map((line) => {
-    if (line.includes("title") || line.includes("section")) return line;
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith(":") || line.includes("title") || line.includes("section")) return line;
     const parts = line.split(":");
     return parts.length > 2 ? `${parts.shift()}:${parts.join("：")}` : line;
   }).join("\n");
@@ -372,7 +413,7 @@ export function normalizeTimelineColons(source) {
 let timelineMeasureContext;
 let mermaidRenderQueue = Promise.resolve();
 
-function renderMermaidSerially(mermaid, id, input, config = zhipuMermaidConfig) {
+function renderMermaidSerially(mermaid, id, input, config = crispMermaidConfig) {
   const task = mermaidRenderQueue.then(() => {
     mermaid.initialize(config);
     return mermaid.render(id, input);
@@ -383,7 +424,7 @@ function renderMermaidSerially(mermaid, id, input, config = zhipuMermaidConfig) 
 
 function measureTimelineText(text, fontSize = 16, fontWeight = 400) {
   if (!timelineMeasureContext) timelineMeasureContext = document.createElement("canvas").getContext("2d");
-  timelineMeasureContext.font = `${fontWeight} ${fontSize}px ${zhipuMermaidConfig.fontFamily}`;
+  timelineMeasureContext.font = `${fontWeight} ${fontSize}px ${crispMermaidConfig.fontFamily}`;
   return timelineMeasureContext.measureText(text).width;
 }
 
@@ -431,6 +472,16 @@ function parseTimelineSource(source) {
       section = { title: "", events: [] };
       parsed.sections.push(section);
     }
+    if (line.startsWith(":") && section.events.length > 0) {
+      const continuation = line.slice(1).trim();
+      if (continuation) {
+        const previous = section.events[section.events.length - 1];
+        previous.description = previous.description
+          ? `${previous.description}<br>${continuation}`
+          : continuation;
+      }
+      continue;
+    }
     const colon = line.indexOf(":");
     section.events.push(colon < 0
       ? { title: line, description: "" }
@@ -461,7 +512,9 @@ function prepareDesktopTimeline(source, containerWidth) {
     const left = rawLine.slice(0, colon);
     const right = rawLine.slice(colon + 1);
     const indent = left.match(/^\s*/)?.[0] || "";
-    const wrappedLeft = wrapTimelineText(left.trim(), laneWidth - 20, 16, 600).join("<br>");
+    const wrappedLeft = left.trim()
+      ? wrapTimelineText(left.trim(), laneWidth - 20, 16, 600).join("<br>")
+      : "";
     const wrappedRight = wrapTimelineText(right.trim(), laneWidth - 20, 16, 400).join("<br>");
     return `${indent}${wrappedLeft} : ${wrappedRight}`;
   }).join("\n");
@@ -476,7 +529,7 @@ function svgNode(name, attributes = {}) {
 function appendSvgText(svg, { x, y, lines, fill, size, weight = 400, anchor = "start", lineHeight = size * 1.35 }) {
   const text = svgNode("text", {
     x, y, fill, "font-size": size, "font-weight": weight,
-    "text-anchor": anchor, "font-family": zhipuMermaidConfig.fontFamily,
+    "text-anchor": anchor, "font-family": crispMermaidConfig.fontFamily,
   });
   lines.forEach((line, index) => {
     const span = svgNode("tspan", { x, dy: index === 0 ? 0 : lineHeight });
@@ -488,7 +541,8 @@ function appendSvgText(svg, { x, y, lines, fill, size, weight = 400, anchor = "s
 }
 
 export function renderMobileTimeline(container, source, options = {}) {
-  const palette = options.palette || zhipuPalette;
+  const dark = options.mode === "dark";
+  const palette = options.palette || (dark ? crispDarkPalette : crispPalette);
   const parsed = parseTimelineSource(normalizeTimelineColons(source));
   const width = Math.max(320, Math.floor(options.width || container.clientWidth || 420));
   const lineX = width < 390 ? 34 : 44;
@@ -498,14 +552,16 @@ export function renderMobileTimeline(container, source, options = {}) {
   svg.style.display = "block";
   svg.style.height = "auto";
   svg.dataset.mmdTimeline = "mobile";
+  svg.dataset.crispMode = dark ? "dark" : "light";
 
   let y = 48;
   if (parsed.title) {
+    const titleLines = wrapTimelineText(parsed.title, width - 56, 26, 700);
     appendSvgText(svg, {
-      x: width / 2, y, lines: wrapTimelineText(parsed.title, width - 56, 26, 700),
+      x: width / 2, y, lines: titleLines,
       fill: palette.title, size: 26, weight: 700, anchor: "middle", lineHeight: 34,
     });
-    y += 68;
+    y += titleLines.length * 34 + 34;
   }
   const vertical = svgNode("line", {
     x1: lineX, x2: lineX, y1: y, y2: y,
@@ -521,15 +577,16 @@ export function renderMobileTimeline(container, source, options = {}) {
     const textColor = palette.text[paletteIndex];
     const ringY = y + 14;
     svg.appendChild(svgNode("circle", {
-      cx: lineX, cy: ringY, r: 11, fill: options.mode === "dark" ? "#0F1117" : "#FFFFFF", stroke: border, "stroke-width": 4,
+      cx: lineX, cy: ringY, r: 11, fill: dark ? "#0F1117" : "#FFFFFF", stroke: border, "stroke-width": 4,
     }));
-    if (section.title) {
+    const sectionTitleLines = section.title ? wrapTimelineText(section.title, cardWidth, 20, 700) : [];
+    if (sectionTitleLines.length) {
       appendSvgText(svg, {
-        x: cardX, y: ringY + 7, lines: wrapTimelineText(section.title, cardWidth, 20, 700),
+        x: cardX, y: ringY + 7, lines: sectionTitleLines,
         fill: textColor, size: 20, weight: 700, lineHeight: 27,
       });
     }
-    y = ringY + 42;
+    y = ringY + Math.max(42, sectionTitleLines.length * 27 + 16);
 
     section.events.forEach((event) => {
       const titleLines = wrapTimelineText(event.title, cardWidth - 34, 18, 700);
@@ -573,7 +630,7 @@ export function renderMobileTimeline(container, source, options = {}) {
   return svg;
 }
 
-function replaceFilledPathsWithCards(svg, palette = zhipuPalette) {
+function replaceFilledPathsWithCards(svg, palette = crispPalette) {
   const borderMap = new Map();
   palette.backgrounds.forEach((background, index) => {
     borderMap.set(background.toUpperCase(), palette.borders[index]);
@@ -604,7 +661,7 @@ function replaceFilledPathsWithCards(svg, palette = zhipuPalette) {
   });
 }
 
-export function postprocessTimeline(svg, radius = 10, palette = zhipuPalette) {
+export function postprocessTimeline(svg, radius = 10, palette = crispPalette) {
   svg.querySelectorAll("line").forEach((line) => {
     const className = line.getAttribute("class") || "";
     if (/(^|\s)node-line/.test(className)) {
@@ -637,10 +694,74 @@ export function postprocessTimeline(svg, radius = 10, palette = zhipuPalette) {
   if (viewBox.length === 4) svg.style.width = `${viewBox[2]}px`;
 }
 
-export async function renderZhipuMermaid(mermaid, container, source, options = {}) {
+export function postprocessGantt(svg, palette = crispPalette, options = {}) {
+  const fontFamily = crispMermaidConfig.fontFamily;
+  svg.querySelectorAll('rect.task, rect[class*="task"]').forEach((rect) => {
+    const className = rect.getAttribute("class") || "";
+    if (/section/i.test(className)) return;
+    const height = Number.parseFloat(rect.getAttribute("height") || "0");
+    if (height < 12) return;
+    rect.setAttribute("rx", "6");
+    rect.setAttribute("ry", "6");
+    rect.setAttribute("stroke-width", "1.5");
+  });
+
+  svg.querySelectorAll(".grid .tick line").forEach((line) => {
+    line.style.setProperty("stroke", palette.grid, "important");
+    line.style.setProperty("stroke-opacity", "0.85", "important");
+  });
+  svg.querySelectorAll(".grid path.domain").forEach((path) => {
+    path.style.setProperty("stroke", "none", "important");
+  });
+  const viewBoxParts = (svg.getAttribute("viewBox") || "").trim().split(/\s+/).map(Number);
+  const maxViewX = viewBoxParts.length === 4 && Number.isFinite(viewBoxParts[2]) ? viewBoxParts[0] + viewBoxParts[2] : null;
+  const minViewX = viewBoxParts.length === 4 && Number.isFinite(viewBoxParts[0]) ? viewBoxParts[0] : 0;
+
+  svg.querySelectorAll(".todayMarker, .today line").forEach((line) => {
+    const x = Number.parseFloat(line.getAttribute("x1") || "");
+    if (maxViewX !== null && Number.isFinite(x) && (x < minViewX || x > maxViewX)) {
+      line.remove();
+      return;
+    }
+    line.style.setProperty("stroke", palette.borders[3], "important");
+    line.style.setProperty("stroke-width", "2px", "important");
+    line.style.setProperty("stroke-dasharray", "4 3", "important");
+  });
+  svg.querySelectorAll("g.today").forEach((group) => {
+    if (!group.children.length) group.remove();
+  });
+
+  svg.querySelectorAll("text.titleText").forEach((node) => {
+    node.style.setProperty("font-family", fontFamily, "important");
+    node.style.setProperty("fill", palette.title, "important");
+    node.style.setProperty("font-weight", "700", "important");
+  });
+  svg.querySelectorAll("text.sectionTitle").forEach((node) => {
+    node.style.setProperty("font-family", fontFamily, "important");
+    node.style.setProperty("fill", palette.text[0], "important");
+    node.style.setProperty("font-weight", "600", "important");
+  });
+  svg.querySelectorAll(".grid .tick text").forEach((node) => {
+    node.style.setProperty("font-family", fontFamily, "important");
+    node.style.setProperty("fill", palette.body, "important");
+  });
+  svg.querySelectorAll("text.taskText, text[class*='taskText']").forEach((node) => {
+    const className = node.getAttribute("class") || "";
+    const isOutside = /Outside/.test(className);
+    node.style.setProperty("font-family", fontFamily, "important");
+    node.style.setProperty("fill", isOutside ? palette.body : palette.title, "important");
+    if (!isOutside) node.style.setProperty("font-weight", "500", "important");
+  });
+
+  svg.dataset.mmdGantt = "1";
+  if (options.mode) svg.dataset.crispMode = options.mode === "dark" ? "dark" : "light";
+}
+
+export async function renderCrispMermaid(mermaid, container, source, options = {}) {
+  ensureBrandCss();
   const dark = options.mode === "dark";
-  const palette = dark ? zhipuDarkPalette : zhipuPalette;
-  const config = dark ? zhipuDarkMermaidConfig : zhipuMermaidConfig;
+  const palette = dark ? crispDarkPalette : crispPalette;
+  const config = dark ? crispDarkMermaidConfig : crispMermaidConfig;
   const normalized = normalizeTimelineColons(source);
   const type = normalized.trim().split(/\s/)[0];
   const containerWidth = options.width || container.clientWidth || 720;
@@ -661,9 +782,20 @@ export async function renderZhipuMermaid(mermaid, container, source, options = {
   container.innerHTML = svg;
   const element = container.querySelector("svg");
   if (!element) return null;
+  element.dataset.crispMode = dark ? "dark" : "light";
   element.style.maxWidth = "100%";
   element.style.height = "auto";
   container.style.overflowX = type === "timeline" ? "auto" : "";
   if (type === "timeline") postprocessTimeline(element, 10, palette);
+  if (type === "gantt") postprocessGantt(element, palette, { mode: dark ? "dark" : "light" });
   return element;
 }
+
+// Backward-compatible aliases for earlier consumers.
+export const zhipuPalette = crispPalette;
+export const zhipuDarkPalette = crispDarkPalette;
+export const zhipuMermaidConfig = crispMermaidConfig;
+export const zhipuDarkMermaidConfig = crispDarkMermaidConfig;
+export const zhipuBrandCss = crispBrandCss;
+export const initializeZhipuMermaid = initializeCrispMermaid;
+export const renderZhipuMermaid = renderCrispMermaid;

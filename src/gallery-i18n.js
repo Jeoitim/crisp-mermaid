@@ -1,15 +1,15 @@
 export const galleryMessages = {
   zh: {
-    title: "Mermaid 主题展示", heading: "图表示例",
-    intro: "集中展示响应式 Timeline 与常用 Mermaid 图表的统一配色。点击任意示例，可将源码带回主编辑器继续修改。",
-    description: "智谱清言网页端与移动端 App 图表主题的 clean-room Mermaid 重建示例。",
+    title: "Crisp Mermaid 主题展示", heading: "图表示例",
+    intro: "集中展示响应式 Timeline、优化版 Gantt 与常用 Mermaid 图表的清爽配色。点击任意示例，可将源码带回主编辑器继续修改。",
+    description: "Crisp Mermaid 简洁图表主题与响应式 Timeline、Gantt 渲染示例画廊。",
     editor: "打开编辑器", open: "在编辑器打开", theme: "切换明暗模式",
     gallery: "Mermaid 图表示例", error: "渲染失败：", desktop: "Timeline · 桌面横向", mobile: "Timeline · 移动纵向",
   },
   en: {
-    title: "Mermaid Theme Gallery", heading: "Diagram examples",
-    intro: "Explore responsive Timelines and coordinated Mermaid diagram colors. Open any example in the editor to customize its source.",
-    description: "Clean-room Mermaid reconstructions of the diagram themes observed in Zhipu Qingyan's web client and mobile app.",
+    title: "Crisp Mermaid Gallery", heading: "Diagram examples",
+    intro: "Explore responsive Timelines, enhanced Gantt charts, and clean Mermaid diagram palettes. Open any example in the editor to customize its source.",
+    description: "Crisp Mermaid theme gallery featuring responsive Timelines, refined Gantt charts, and coordinated light & dark diagram palettes.",
     editor: "Open editor", open: "Edit example", theme: "Toggle light/dark mode",
     gallery: "Mermaid diagram examples", error: "Rendering failed: ", desktop: "Timeline · Desktop horizontal", mobile: "Timeline · Mobile vertical",
   },

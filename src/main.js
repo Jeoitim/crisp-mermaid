@@ -1,7 +1,7 @@
 import Hammer from "hammerjs";
 import svgPanZoom from "svg-pan-zoom";
 import { applyEditorLanguage, getLanguage, initializeLanguageButton, setLanguage, t } from "./language.js";
-import { initializeZhipuMermaid, renderZhipuMermaid } from "./zhipu-mermaid-theme.js";
+import { initializeCrispMermaid, renderCrispMermaid } from "./crisp-mermaid-theme.js";
 
 let mermaid;
 let mermaidPromise;
@@ -9,7 +9,7 @@ function loadMermaid() {
   if (!mermaidPromise) {
     mermaidPromise = import("mermaid").then(({ default: engine }) => {
       mermaid = engine;
-      initializeZhipuMermaid(mermaid);
+      initializeCrispMermaid(mermaid);
       return mermaid;
     });
   }
@@ -204,7 +204,7 @@ function decodeSource(value) {
 }
 
 const shared = new URL(location.href).hash.match(/^#code=(.+)$/)?.[1];
-let initialSource = localStorage.getItem("zhipu-mermaid-source") || presets.timeline;
+let initialSource = localStorage.getItem("crisp-mermaid-source") || localStorage.getItem("zhipu-mermaid-source") || presets.timeline;
 if (shared) {
   try { initialSource = decodeSource(shared); } catch { /* Ignore malformed links. */ }
 }
@@ -277,8 +277,8 @@ async function enhanceEditor() {
   requestAnimationFrame(() => editor?.layout());
 }
 
-layout.value = localStorage.getItem("zhipu-mermaid-layout") || "auto";
-const savedRenderWidth = Number.parseInt(localStorage.getItem("mermaid-render-width"), 10);
+layout.value = localStorage.getItem("crisp-mermaid-layout") || localStorage.getItem("zhipu-mermaid-layout") || "auto";
+const savedRenderWidth = Number.parseInt(localStorage.getItem("crisp-mermaid-render-width") || localStorage.getItem("mermaid-render-width"), 10);
 const defaultRenderWidth = 480;
 renderWidth.value = String(Number.isFinite(savedRenderWidth) ? Math.max(320, Math.min(2000, savedRenderWidth)) : defaultRenderWidth);
 renderWidthValue.value = `${renderWidth.value}px`;
@@ -356,7 +356,7 @@ function destroyPanZoom() {
 }
 
 function updateZoomLabel(zoom = panZoom?.getZoom() || 1) {
-  zoomLevel.textContent = `${Math.round(zoom * 100)}%`;
+  zoomLevel.textContent = `${Math.round((Number.isFinite(zoom) && zoom > 0 ? zoom : 1) * 100)}%`;
 }
 
 function resetView() {
@@ -421,8 +421,8 @@ async function renderDiagram() {
   const sequence = ++renderSequence;
   setRenderState("busy");
   renderError.hidden = true;
-  localStorage.setItem("zhipu-mermaid-source", sourceValue());
-  localStorage.setItem("zhipu-mermaid-layout", layout.value);
+  localStorage.setItem("crisp-mermaid-source", sourceValue());
+  localStorage.setItem("crisp-mermaid-layout", layout.value);
   try {
     destroyPanZoom();
     const isTimeline = detectDiagramKey() === "timeline";
@@ -431,7 +431,7 @@ async function renderDiagram() {
       : Math.max(320, Math.floor(previewSurface.clientWidth - 48));
     const mobileTimeline = isTimeline && (layout.value === "mobile" || (layout.value !== "desktop" && width <= 640));
     const engine = mobileTimeline ? undefined : await loadMermaid();
-    const svg = await renderZhipuMermaid(engine, preview, sourceValue(), { layout: layout.value, width, mode: currentTheme });
+    const svg = await renderCrispMermaid(engine, preview, sourceValue(), { layout: layout.value, width, mode: currentTheme });
     if (sequence !== renderSequence || !svg) return;
     const size = svgSize(svg);
     naturalWidth = isTimeline ? width : size.width;
@@ -509,7 +509,7 @@ preset.addEventListener("change", () => {
 });
 renderWidth.addEventListener("input", () => {
   renderWidthValue.value = `${renderWidth.value}px`;
-  localStorage.setItem("mermaid-render-width", renderWidth.value);
+  localStorage.setItem("crisp-mermaid-render-width", renderWidth.value);
   scheduleRender();
 });
 widthToggle.addEventListener("click", () => {
@@ -524,7 +524,7 @@ document.addEventListener("pointerdown", (event) => {
 themeToggle.addEventListener("click", () => {
   currentTheme = currentTheme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = currentTheme;
-  localStorage.setItem("mermaid-editor-theme", currentTheme);
+  localStorage.setItem("crisp-mermaid-theme", currentTheme);
   renderDiagram();
 });
 $("#zoom-in").addEventListener("click", () => panZoom?.zoomIn());
@@ -546,7 +546,7 @@ function setMobileView(view) {
     button.classList.toggle("is-active", selected);
     button.setAttribute("aria-selected", String(selected));
   });
-  localStorage.setItem("mermaid-mobile-view", nextView);
+  localStorage.setItem("crisp-mermaid-mobile-view", nextView);
   requestAnimationFrame(() => {
     editor?.layout();
     panZoom?.resize();
@@ -598,12 +598,12 @@ function setSplit(clientX) {
   const bounds = editorShell.getBoundingClientRect();
   const percent = Math.min(75, Math.max(25, ((clientX - bounds.left) / bounds.width) * 100));
   editorShell.style.setProperty("--editor-width", `${percent}%`);
-  localStorage.setItem("zhipu-mermaid-split", String(percent));
+  localStorage.setItem("crisp-mermaid-split", String(percent));
 }
 splitHandle.addEventListener("pointerdown", (event) => { splitting = true; splitHandle.setPointerCapture(event.pointerId); document.body.classList.add("resizing"); });
 splitHandle.addEventListener("pointermove", (event) => { if (splitting) setSplit(event.clientX); });
 splitHandle.addEventListener("pointerup", (event) => { splitting = false; splitHandle.releasePointerCapture(event.pointerId); document.body.classList.remove("resizing"); panZoom?.resize(); if (!viewDirty) resetView(); });
-splitHandle.addEventListener("dblclick", () => { editorShell.style.setProperty("--editor-width", "50%"); localStorage.removeItem("zhipu-mermaid-split"); requestAnimationFrame(resetView); });
+splitHandle.addEventListener("dblclick", () => { editorShell.style.setProperty("--editor-width", "50%"); localStorage.removeItem("crisp-mermaid-split"); localStorage.removeItem("zhipu-mermaid-split"); requestAnimationFrame(resetView); });
 splitHandle.addEventListener("keydown", (event) => {
   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
   const current = Number.parseFloat(getComputedStyle(editorShell).getPropertyValue("--editor-width")) || 50;
@@ -611,9 +611,9 @@ splitHandle.addEventListener("keydown", (event) => {
   requestAnimationFrame(() => panZoom?.resize());
 });
 
-const savedSplit = Number.parseFloat(localStorage.getItem("zhipu-mermaid-split"));
+const savedSplit = Number.parseFloat(localStorage.getItem("crisp-mermaid-split") || localStorage.getItem("zhipu-mermaid-split"));
 if (Number.isFinite(savedSplit)) editorShell.style.setProperty("--editor-width", `${Math.min(75, Math.max(25, savedSplit))}%`);
-setMobileView(localStorage.getItem("mermaid-mobile-view") || "code");
+setMobileView(localStorage.getItem("crisp-mermaid-mobile-view") || localStorage.getItem("mermaid-mobile-view") || "code");
 new ResizeObserver(() => { panZoom?.resize(); if (!viewDirty) resetView(); }).observe(previewSurface);
 syncPresetToSource();
 try {
