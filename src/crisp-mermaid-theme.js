@@ -306,9 +306,10 @@ export const crispMermaidConfig = {
     titleTopMargin: 28,
     barHeight: 26,
     barGap: 8,
-    topPadding: 54,
-    leftPadding: 96,
-    gridLineStartPadding: 38,
+    topPadding: 50,
+    leftPadding: 84,
+    rightPadding: 44,
+    gridLineStartPadding: 36,
     fontSize: 13,
     sectionFontSize: 13,
     numberSectionStyles: 2,
@@ -333,7 +334,8 @@ svg[id] .edge.section-edge- {
 }
 svg[id] .node-line- { stroke: transparent !important; }
 
-svg[id] .section-root .node-bkg {
+svg[id] .section-root .node-bkg,
+svg[id] .section-root .label-container {
   fill: ${blueBg} !important;
   stroke: ${blue} !important;
   stroke-width: 1.5px !important;
@@ -361,7 +363,9 @@ svg[data-crisp-mode="dark"] .edge.section-edge- {
   stroke: ${crispDarkPalette.connector} !important;
 }
 html[data-theme="dark"] svg[id] .section-root .node-bkg,
-svg[data-crisp-mode="dark"] .section-root .node-bkg {
+html[data-theme="dark"] svg[id] .section-root .label-container,
+svg[data-crisp-mode="dark"] .section-root .node-bkg,
+svg[data-crisp-mode="dark"] .section-root .label-container {
   fill: ${crispDarkPalette.backgrounds[0]} !important;
   stroke: ${crispDarkPalette.borders[0]} !important;
 }
@@ -694,11 +698,106 @@ export function postprocessTimeline(svg, radius = 10, palette = crispPalette) {
   if (viewBox.length === 4) svg.style.width = `${viewBox[2]}px`;
 }
 
+function parseTranslate(transform) {
+  const match = String(transform || "").match(/translate\(\s*([-\d.eE+]+)(?:[\s,]+([-\d.eE+]+))?\s*\)/);
+  if (!match) return { x: 0, y: 0 };
+  return {
+    x: Number.parseFloat(match[1]) || 0,
+    y: Number.parseFloat(match[2] || "0") || 0,
+  };
+}
+
+function computeGanttLayout(source, baseGanttConfig, options = {}) {
+  const directivePattern = /^(?:gantt|title|dateFormat|axisFormat|tickInterval|excludes|includes|todayMarker|weekday|weekend|topAxis|inclusiveEndDates|click|accTitle|accDescr)\b/i;
+  const sections = [];
+  const tasks = [];
+  const hasExplicitUseWidth = /%%\{[\s\S]*?\buseWidth\b[\s\S]*?\}%%/.test(source);
+
+  for (const rawLine of source.split("\n")) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("%%") || line.startsWith("#")) continue;
+    if (/^section\s+/i.test(line)) {
+      sections.push(line.replace(/^section\s+/i, "").trim());
+      continue;
+    }
+    if (directivePattern.test(line)) continue;
+    const colon = line.indexOf(":");
+    const label = (colon < 0 ? line : line.slice(0, colon)).trim();
+    if (label) tasks.push(label);
+  }
+
+  const maxSectionWidth = sections.reduce((max, section) => {
+    const lines = section.split(/<br\s*\/?>/i);
+    const widest = lines.reduce((w, part) => Math.max(w, measureTimelineText(part.trim(), 13, 600)), 0);
+    return Math.max(max, widest);
+  }, 0);
+  const maxTaskLabelWidth = tasks.reduce((max, task) => (
+    Math.max(max, measureTimelineText(task, 13, 500))
+  ), 0);
+
+  const leftPadding = sections.length
+    ? Math.max(72, Math.min(180, Math.ceil(maxSectionWidth + 28)))
+    : 48;
+  const rightPadding = 44;
+  const taskCount = Math.max(1, tasks.length);
+  const plotWidth = Math.max(420, Math.min(760, Math.round(maxTaskLabelWidth * 3.6 + taskCount * 28)));
+  const useWidth = hasExplicitUseWidth
+    ? baseGanttConfig.useWidth
+    : (options.ganttWidth || (leftPadding + plotWidth + rightPadding));
+
+  return {
+    ganttConfig: {
+      ...baseGanttConfig,
+      leftPadding,
+      rightPadding,
+      ...(useWidth !== undefined ? { useWidth } : {}),
+    },
+    leftPadding,
+    rightPadding,
+    plotWidth,
+    hasExplicitUseWidth,
+  };
+}
+
+function computeGanttBarFitScale(svg, plotWidth) {
+  const fontFamily = crispMermaidConfig.fontFamily;
+  let maxNeededScale = 1;
+  svg.querySelectorAll('rect.task, rect[class*="task"]').forEach((rect) => {
+    const className = rect.getAttribute("class") || "";
+    if (/section|milestone|\bvert\b/i.test(className)) return;
+    const rectId = rect.getAttribute("id");
+    if (!rectId) return;
+    const rectWidth = Number.parseFloat(rect.getAttribute("width") || "0");
+    if (!Number.isFinite(rectWidth) || rectWidth < plotWidth * 0.12) return;
+    const text = svg.getElementById ? svg.getElementById(`${rectId}-text`) : svg.querySelector(`[id="${rectId}-text"]`);
+    if (!text) return;
+    text.style.setProperty("font-family", fontFamily, "important");
+    text.style.setProperty("font-weight", "500", "important");
+    let textWidth = 0;
+    try { textWidth = text.getBBox().width; } catch {
+      try { textWidth = text.getComputedTextLength(); } catch { textWidth = 0; }
+    }
+    if (!Number.isFinite(textWidth) || textWidth <= 0) return;
+    const requiredBarWidth = textWidth + 24;
+    const ratio = requiredBarWidth / rectWidth;
+    if (ratio > 1.0 && ratio <= 1.65) {
+      maxNeededScale = Math.max(maxNeededScale, ratio);
+    }
+  });
+  return maxNeededScale;
+}
+
 export function postprocessGantt(svg, palette = crispPalette, options = {}) {
   const fontFamily = crispMermaidConfig.fontFamily;
   svg.querySelectorAll('rect.task, rect[class*="task"]').forEach((rect) => {
     const className = rect.getAttribute("class") || "";
-    if (/section/i.test(className)) return;
+    if (/section|\bvert\b/i.test(className)) return;
+    if (/\bmilestone\b/i.test(className)) {
+      rect.setAttribute("rx", "4");
+      rect.setAttribute("ry", "4");
+      rect.setAttribute("stroke-width", "1.5");
+      return;
+    }
     const height = Number.parseFloat(rect.getAttribute("height") || "0");
     if (height < 12) return;
     rect.setAttribute("rx", "6");
@@ -714,8 +813,13 @@ export function postprocessGantt(svg, palette = crispPalette, options = {}) {
     path.style.setProperty("stroke", "none", "important");
   });
   const viewBoxParts = (svg.getAttribute("viewBox") || "").trim().split(/\s+/).map(Number);
-  const maxViewX = viewBoxParts.length === 4 && Number.isFinite(viewBoxParts[2]) ? viewBoxParts[0] + viewBoxParts[2] : null;
-  const minViewX = viewBoxParts.length === 4 && Number.isFinite(viewBoxParts[0]) ? viewBoxParts[0] : 0;
+  const hasViewBox = viewBoxParts.length === 4 && viewBoxParts.every(Number.isFinite);
+  const vbX = hasViewBox ? viewBoxParts[0] : 0;
+  const vbY = hasViewBox ? viewBoxParts[1] : 0;
+  const vbW = hasViewBox ? viewBoxParts[2] : 0;
+  const vbH = hasViewBox ? viewBoxParts[3] : 0;
+  const maxViewX = hasViewBox ? vbX + vbW : null;
+  const minViewX = hasViewBox ? vbX : 0;
 
   svg.querySelectorAll(".todayMarker, .today line").forEach((line) => {
     const x = Number.parseFloat(line.getAttribute("x1") || "");
@@ -747,11 +851,96 @@ export function postprocessGantt(svg, palette = crispPalette, options = {}) {
   });
   svg.querySelectorAll("text.taskText, text[class*='taskText']").forEach((node) => {
     const className = node.getAttribute("class") || "";
-    const isOutside = /Outside/.test(className);
+    const isOutsideLeft = /taskTextOutsideLeft/.test(className);
+    const isOutsideRight = /taskTextOutsideRight/.test(className);
+    const isOutside = isOutsideLeft || isOutsideRight;
     node.style.setProperty("font-family", fontFamily, "important");
     node.style.setProperty("fill", isOutside ? palette.body : palette.title, "important");
-    if (!isOutside) node.style.setProperty("font-weight", "500", "important");
+    if (!isOutside) {
+      node.style.setProperty("font-weight", "500", "important");
+    } else if (node.dataset.crispOffsetApplied !== "1") {
+      const currentX = Number.parseFloat(node.getAttribute("x") || "");
+      if (Number.isFinite(currentX)) {
+        node.setAttribute("x", String(currentX + (isOutsideLeft ? -3 : 3)));
+        node.dataset.crispOffsetApplied = "1";
+      }
+    }
   });
+
+  // Automatic date tick anti-overlap thinning: keep gridlines subtle and never collide labels.
+  const minGap = 14;
+  svg.querySelectorAll(".grid").forEach((grid) => {
+    const ticks = [...grid.querySelectorAll(".tick")].map((tick) => {
+      const { x } = parseTranslate(tick.getAttribute("transform"));
+      const text = tick.querySelector("text");
+      const line = tick.querySelector("line");
+      let width = 0;
+      if (text) {
+        try { width = text.getBBox().width; } catch {
+          try { width = text.getComputedTextLength(); } catch { width = 0; }
+        }
+      }
+      return { tick, text, line, x, width };
+    }).sort((a, b) => a.x - b.x);
+
+    let lastRight = -Infinity;
+    for (const item of ticks) {
+      if (!item.text) continue;
+      const half = item.width / 2;
+      const left = item.x - half;
+      const right = item.x + half;
+      if (left < lastRight + minGap) {
+        item.text.style.setProperty("display", "none", "important");
+        if (item.line) item.line.style.setProperty("stroke-opacity", "0.4", "important");
+      } else {
+        item.text.style.removeProperty("display");
+        lastRight = right;
+      }
+    }
+  });
+
+  // Right-edge anti-clipping: expand viewBox when outside task labels or ticks extend past it.
+  if (hasViewBox) {
+    let contentMaxX = -Infinity;
+    const measureRight = (node, offsetX = 0) => {
+      try {
+        const box = node.getBBox();
+        if (Number.isFinite(box.x) && Number.isFinite(box.width) && box.width > 0) {
+          contentMaxX = Math.max(contentMaxX, offsetX + box.x + box.width);
+        }
+      } catch { /* Ignore unrendered nodes. */ }
+    };
+
+    svg.querySelectorAll('rect.task, rect[class*="task"], text.taskText, text[class*="taskText"]').forEach((node) => {
+      const className = node.getAttribute("class") || "";
+      if (/section/i.test(className)) return;
+      measureRight(node, 0);
+    });
+    svg.querySelectorAll(".grid").forEach((grid) => {
+      const { x: gridX } = parseTranslate(grid.getAttribute("transform"));
+      grid.querySelectorAll(".tick").forEach((tick) => {
+        const text = tick.querySelector("text");
+        if (!text || text.style.display === "none") return;
+        const { x: tickX } = parseTranslate(tick.getAttribute("transform"));
+        measureRight(text, gridX + tickX);
+      });
+    });
+
+    if (Number.isFinite(contentMaxX)) {
+      const requiredW = Math.ceil(contentMaxX + 24 - vbX);
+      if (requiredW > vbW) {
+        const finalW = requiredW;
+        svg.setAttribute("viewBox", `${vbX} ${vbY} ${finalW} ${vbH}`);
+        svg.querySelectorAll("text.titleText").forEach((node) => {
+          node.setAttribute("x", String(vbX + finalW / 2));
+        });
+        svg.querySelectorAll("rect.section").forEach((rect) => {
+          const rectX = Number.parseFloat(rect.getAttribute("x") || "0") || 0;
+          rect.setAttribute("width", String(Math.max(0, vbX + finalW - rectX)));
+        });
+      }
+    }
+  }
 
   svg.dataset.mmdGantt = "1";
   if (options.mode) svg.dataset.crispMode = options.mode === "dark" ? "dark" : "light";
@@ -774,14 +963,39 @@ export async function renderCrispMermaid(mermaid, container, source, options = {
   const input = type === "timeline"
     ? `%%{init: {"themeVariables": {"fontSize": "16px"}}}%%\n${prepared}`
     : prepared;
+  const ganttLayout = type === "gantt"
+    ? computeGanttLayout(normalized, config.gantt, options)
+    : null;
+  const renderConfig = ganttLayout
+    ? { ...config, gantt: ganttLayout.ganttConfig }
+    : config;
   const id = `mmd-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   // Mermaid mutates shared renderer state while lazy-loading diagram modules.
   // Serializing calls prevents simultaneous editor and gallery renders from
   // intermittently dropping a diagram or attaching it to the wrong target.
-  const { svg } = await renderMermaidSerially(mermaid, id, input, config);
+  let { svg } = await renderMermaidSerially(mermaid, id, input, renderConfig);
   container.innerHTML = svg;
-  const element = container.querySelector("svg");
+  let element = container.querySelector("svg");
   if (!element) return null;
+
+  // Automatic single-pass Gantt bar-fit adjustment: widen just enough so
+  // medium/long task labels sit comfortably inside their bars instead of
+  // spilling outside by a few pixels and leaving an empty box.
+  if (ganttLayout && !ganttLayout.hasExplicitUseWidth && !options.ganttWidth) {
+    const scale = computeGanttBarFitScale(element, ganttLayout.plotWidth);
+    if (scale > 1.01) {
+      const nextPlotWidth = Math.min(920, Math.ceil(ganttLayout.plotWidth * scale));
+      if (nextPlotWidth > ganttLayout.plotWidth + 4) {
+        const nextUseWidth = ganttLayout.leftPadding + nextPlotWidth + ganttLayout.rightPadding;
+        const retryConfig = { ...config, gantt: { ...ganttLayout.ganttConfig, useWidth: nextUseWidth } };
+        const retryId = `${id}-fit`;
+        ({ svg } = await renderMermaidSerially(mermaid, retryId, input, retryConfig));
+        container.innerHTML = svg;
+        element = container.querySelector("svg");
+        if (!element) return null;
+      }
+    }
+  }
   element.dataset.crispMode = dark ? "dark" : "light";
   element.style.maxWidth = "100%";
   element.style.height = "auto";

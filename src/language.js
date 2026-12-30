@@ -27,8 +27,7 @@ export function updateLanguageButton(button) {
 
 const english = {
   "Crisp Mermaid 首页": "Crisp Mermaid home",
-  "在线编辑器": "Live Editor", "Mermaid 在线编辑器": "Crisp Mermaid",
-  "Mermaid 在线编辑器首页": "Crisp Mermaid home", "主导航": "Main navigation",
+  "主导航": "Main navigation",
   "切换明暗模式": "Toggle light/dark mode", "导出与分享": "Export and share",
   "导出图表": "Export diagram", "全部在浏览器本地完成": "Processed locally in your browser",
   "PNG 尺寸": "PNG size", "自动 2×": "Auto 2×", "宽度": "Width", "PNG 宽度": "PNG width",
